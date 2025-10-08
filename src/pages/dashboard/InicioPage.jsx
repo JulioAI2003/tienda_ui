@@ -20,8 +20,14 @@ import {
 import { Add, Inventory2, CameraAlt, Edit } from "@mui/icons-material";
 import Swal from "sweetalert2";
 import { BrowserMultiFormatReader } from "@zxing/browser";
-
+import { RegistrarProductoModal } from "../../components/RegistrarProductoModal";
+import { AgregarStockModal } from "../../components/AgregarStockModal";
 export const InicioPage = () => {
+    const [openModal, setOpenModal] = useState(false);
+
+    const handleOpenModal = () => setOpenModal(true);
+    const handleCloseModal = () => setOpenModal(false);
+
   const [productos, setProductos] = useState([
     { id: 1, nombre: "Sublime", precio: 2.5, codigo: "123456", stock: 10 },
     { id: 2, nombre: "Coca Cola", precio: 4.0, codigo: "789012", stock: 25 },
@@ -186,14 +192,6 @@ export const InicioPage = () => {
           >
             Agregar stock
           </Button>
-          <Button
-            variant="contained"
-            color="secondary"
-            startIcon={<CameraAlt />}
-            onClick={handleOpenCamara}
-          >
-            Escanear código
-          </Button>
         </Box>
       </Box>
 
@@ -239,19 +237,8 @@ export const InicioPage = () => {
         </TableContainer>
       </Paper>
 
-      {/* Modal cámara */}
-      <Dialog open={openCamara} onClose={handleCloseCamara} maxWidth="sm" fullWidth>
-        <DialogTitle>Escanear código de barras</DialogTitle>
-        <DialogContent>
-          <video ref={videoRef} style={{ width: "100%", borderRadius: "10px" }} />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleCloseCamara}>Cerrar</Button>
-        </DialogActions>
-      </Dialog>
-
       {/* Modal Registrar producto */}
-      <Dialog open={openRegistro} onClose={() => setOpenRegistro(false)}>
+      {/* <Dialog open={openRegistro} onClose={() => setOpenRegistro(false)}>
         <DialogTitle>Registrar nuevo producto</DialogTitle>
         <DialogContent>
           <TextField fullWidth label="Nombre" name="nombre" value={nuevoProducto.nombre} onChange={handleChange} margin="dense" />
@@ -265,10 +252,11 @@ export const InicioPage = () => {
             Guardar
           </Button>
         </DialogActions>
-      </Dialog>
+      </Dialog> */}
+      <RegistrarProductoModal open={openRegistro} onClose={() => setOpenRegistro(false)} />
 
       {/* Modal Agregar stock */}
-      <Dialog open={openStock} onClose={() => setOpenStock(false)}>
+      {/* <Dialog open={openStock} onClose={() => setOpenStock(false)}>
         <DialogTitle>Agregar stock</DialogTitle>
         <DialogContent>
           <TextField fullWidth label="Código" name="codigo" value={stockData.codigo} onChange={handleStockChange} margin="dense" />
@@ -280,7 +268,11 @@ export const InicioPage = () => {
             Agregar
           </Button>
         </DialogActions>
-      </Dialog>
+      </Dialog> */}
+      <AgregarStockModal
+        open={openStock}
+        onClose={() => setOpenStock(false)}
+      />
     </Box>
   );
 };

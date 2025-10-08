@@ -3,6 +3,10 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // server:{ para pruebas
+  //   https:true,
+  //   host:true
+  // },
   plugins: [
     react({
       babel: {
