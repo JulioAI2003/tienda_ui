@@ -38,7 +38,7 @@ export const RegistrarProductoModal = ({ open, onClose }) => {
     if (scanned) return;
     setScanned(true);
     setFormData((f) => ({ ...f, numero: code }));
-    Swal.fire("Código detectado", `Se ingresó: ${code}`, "success");
+    // Swal.fire("Código detectado", `Se ingresó: ${code}`, "success");
   };
 
   const handleGuardar = () => {
