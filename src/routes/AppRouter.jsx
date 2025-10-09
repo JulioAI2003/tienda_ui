@@ -5,8 +5,8 @@ import { ProductoPage } from "../pages/dashboard/ProductoPage";
 import { VentasPage } from "../pages/dashboard/VentasPage";
 import { VentasMensuales } from "../pages/dashboard/VentasMensuales";
 import { IngresosPage } from "../pages/dashboard/IngresosPage";
-import { UsuariosPage } from "../pages/dashboard/UsuariosPage";
-import { PagosPage } from "../pages/dashboard/PagosPage";
+import { UsuariosPage } from "../pages/admin/UsuariosPage";
+import { PagosPage } from "../pages/admin/PagosPage";
 import { LoginPage } from "../pages/auth/LoginPage";
 import { RegisterPage } from "../pages/auth/RegisterPage";
 

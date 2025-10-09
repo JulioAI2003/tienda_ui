@@ -33,7 +33,7 @@ export const LoginPage = () => {
     }
 
     login(form.email, form.password);
-    Swal.fire("Bienvenido", "Inicio de sesión exitoso", "success");
+    // Swal.fire("Bienvenido", "Inicio de sesión exitoso", "success");
     navigate("/dashboard/inicio");
   };
 
