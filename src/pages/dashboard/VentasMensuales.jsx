@@ -24,6 +24,7 @@ import {
   Pie,
   Cell,
   ResponsiveContainer,
+  LabelList,
 } from "recharts";
 
 const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
@@ -60,7 +61,7 @@ export const VentasMensuales = () => {
     });
 
     setVentas(filtradas);
-  }, [filtroMes,filtroAnio, filtroProducto]);
+  }, [filtroMes, filtroAnio, filtroProducto]);
 
   // 🔹 Agrupar por producto para gráfico circular
   const dataPie = productos.map((p) => {
@@ -163,45 +164,89 @@ export const VentasMensuales = () => {
             <Typography variant="subtitle1" gutterBottom>
               Ventas por mes
             </Typography>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={dataBar}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="mes" />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Bar dataKey="total" fill="#1976d2" />
-              </BarChart>
-            </ResponsiveContainer>
+
+            {/* Contenedor con scroll si hay muchos meses */}
+            <Box sx={{ width: "100%", overflowX: "auto" }}>
+              <Box sx={{ minWidth: dataBar.length * 50 }}>
+                <ResponsiveContainer width="100%" height={350}>
+                  <BarChart
+                    data={dataBar}
+                    margin={{ top: 20, right: 30, left: 0, bottom: 10 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="mes" tick={{ fontSize:10 }} angle={-25} textAnchor="end"/>
+                    <YAxis />
+                    <Tooltip />
+                    <Legend />
+                    <Bar
+                      dataKey="total"
+                      fill="#1976d2"
+                      barSize={30}
+                      radius={[10, 10, 0, 0]}
+                    >
+                      <LabelList
+                        dataKey="total"
+                        position="top"
+                        style={{ fill: "#333" }}
+                      />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </Box>
+            </Box>
           </Paper>
         </Grid>
 
         <Grid item xs={12} md={5}>
-          <Paper sx={{ p: 2 }}>
-            <Typography variant="subtitle1" gutterBottom>
-              Ventas por producto (mes actual)
-            </Typography>
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={dataPie}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  outerRadius={100}
-                  fill="#8884d8"
-                  dataKey="value"
-                  label={({ name, value }) => `${name}: S/.${value}`}
-                >
-                  {dataPie.map((entry, index) => (
-                    <Cell key={index} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
-          </Paper>
-        </Grid>
+  <Paper sx={{ p: 2 }}>
+    <Typography variant="subtitle1" gutterBottom>
+      Ventas por producto (mes actual)
+    </Typography>
+
+    <ResponsiveContainer width="100%" height={350}>
+      <PieChart>
+        <Pie
+          data={dataPie}
+          cx="50%"
+          cy="50%"
+          innerRadius={50}
+          outerRadius={120}
+          paddingAngle={3}
+          dataKey="value"
+          nameKey="name"
+          label={({ name, value }) => `${name}: S/.${value.toFixed(2)}`}
+        >
+          {dataPie.map((entry, index) => (
+            <Cell
+              key={index}
+              fill={COLORS[index % COLORS.length]}
+              stroke="#fff"
+              strokeWidth={2}
+              style={{ cursor: "pointer" }}
+            />
+          ))}
+        </Pie>
+        <Tooltip
+          formatter={(value) => `S/.${value.toFixed(2)}`}
+          contentStyle={{
+            borderRadius: "8px",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
+          }}
+        />
+        <Legend
+          verticalAlign="bottom"
+          height={36}
+          iconType="circle"
+          wrapperStyle={{
+            fontSize: 12,
+            paddingTop: 10,
+          }}
+        />
+      </PieChart>
+    </ResponsiveContainer>
+  </Paper>
+</Grid>
+
       </Grid>
 
       {/* 🔹 Tabla de detalle */}
