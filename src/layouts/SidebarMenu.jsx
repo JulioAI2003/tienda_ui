@@ -21,6 +21,7 @@ import {
   Logout,
   Menu as MenuIcon,
   MenuOpen as MenuOpenIcon,
+  Money,
 } from "@mui/icons-material";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -39,6 +40,7 @@ export const SidebarMenu = ({
     { text: "Inicio", icon: <Home />, path: "/dashboard/inicio" },
     { text: "Ventas", icon: <ShoppingCart />, path: "/dashboard/ventas" },
     { text: "Ingresos", icon: <AddBox />, path: "/dashboard/ingresos" },
+    { text: "Ventas Mensuales", icon: <Money />, path: "/dashboard/ventas-mensuales" },
   ];
 
   const adminMenu = [

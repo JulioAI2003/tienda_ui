@@ -24,7 +24,7 @@ export const AppRouter = () => {
         <Route path="usuarios" element={<UsuariosPage />} />
         <Route path="pagos" element={<PagosPage />} />
         <Route path="ventas" element={<VentasPage />} />
-        <Route path="ventas-mensuales" element={<VentasMensuales />} />
+        <Route path="ventas-mensuales" element={<VentasMensuales/>} />
         <Route index element={<Navigate to="inicio" />} />
       </Route>
 
