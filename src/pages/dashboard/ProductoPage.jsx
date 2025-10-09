@@ -17,7 +17,7 @@ import { RegistrarProductoModal } from "../../components/RegistrarProductoModal"
 import { AgregarStockModal } from "../../components/AgregarStockModal";
 import { EditarProductoModal } from "../../components/EditarProductoModal";
 
-export const InicioPage = () => {
+export const ProductoPage = () => {
   const [openRegistro, setOpenRegistro] = useState(false);
   const [openStock, setOpenStock] = useState(false);
   const [openEditar, setOpenEditar] = useState(false);

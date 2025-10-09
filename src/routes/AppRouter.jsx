@@ -1,7 +1,7 @@
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { DashboardLayout } from "../layouts/DashboardLayout";
-import { InicioPage } from "../pages/dashboard/InicioPage";
+import { ProductoPage } from "../pages/dashboard/ProductoPage";
 import { VentasPage } from "../pages/dashboard/VentasPage";
 import { VentasMensuales } from "../pages/dashboard/VentasMensuales";
 import { IngresosPage } from "../pages/dashboard/IngresosPage";
@@ -19,13 +19,13 @@ export const AppRouter = () => {
 
       {/* Rutas protegidas (dashboard) */}
       <Route path="/dashboard" element={<DashboardLayout />}>
-        <Route path="inicio" element={<InicioPage />} />
+        <Route path="inicio" element={<ProductoPage />} />
         <Route path="ingresos" element={<IngresosPage />} />
         <Route path="usuarios" element={<UsuariosPage />} />
         <Route path="pagos" element={<PagosPage />} />
         <Route path="ventas" element={<VentasPage />} />
         <Route path="ventas-mensuales" element={<VentasMensuales/>} />
-        <Route index element={<Navigate to="inicio" />} />
+        <Route index element={<Navigate to="inicio"/>} />
       </Route>
 
       {/* Redirección por defecto */}

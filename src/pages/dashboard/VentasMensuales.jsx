@@ -32,7 +32,7 @@ const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 export const VentasMensuales = () => {
   const [ventas, setVentas] = useState([]);
   const [filtroMes, setFiltroMes] = useState("10");
-  const [filtroProducto, setFiltroProducto] = useState("");
+  const [filtroProducto, setFiltroProducto] = useState("todos");
   const [filtroAnio, setFiltroAnio] = useState("2025");
   const [productos, setProductos] = useState([
     "Sublime",
@@ -56,7 +56,7 @@ export const VentasMensuales = () => {
       return (
         mesVenta === Number(filtroMes) &&
         anioVenta === Number(filtroAnio) &&
-        (!filtroProducto || v.producto === filtroProducto)
+        (!filtroProducto || v.producto === filtroProducto || filtroProducto === "todos" )
       );
     });
 
@@ -145,20 +145,21 @@ export const VentasMensuales = () => {
           </Grid>
 
           <Grid item xs={12} sm={6}>
-            <TextField
-              select
-              fullWidth
-              label="Filtrar por producto"
-              value={filtroProducto}
-              onChange={(e) => setFiltroProducto(e.target.value)}
-            >
-              <MenuItem value="">Todos</MenuItem>
-              {productos.map((p) => (
-                <MenuItem key={p} value={p}>
-                  {p}
-                </MenuItem>
-              ))}
-            </TextField>
+          <TextField
+  select
+  fullWidth
+  label="Filtrar por producto"
+  value={filtroProducto}
+  onChange={(e) => setFiltroProducto(e.target.value)}
+>
+  <MenuItem value="todos">Todos</MenuItem>
+  {productos.map((p) => (
+    <MenuItem key={p} value={p}>
+      {p}
+    </MenuItem>
+  ))}
+</TextField>
+
           </Grid>
         </Grid>
       </Paper>
