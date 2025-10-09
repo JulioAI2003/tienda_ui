@@ -39,7 +39,11 @@ export const SidebarMenu = ({
   const userMenu = [
     { text: "Productos", icon: <Home />, path: "/dashboard/inicio" },
     { text: "Carrito", icon: <ShoppingCart />, path: "/dashboard/ventas" },
-    { text: "Ventas Mensuales", icon: <Money />, path: "/dashboard/ventas-mensuales" },
+    {
+      text: "Ventas Mensuales",
+      icon: <Money />,
+      path: "/dashboard/ventas-mensuales",
+    },
     // { text: "Ingresos", icon: <AddBox />, path: "/dashboard/ingresos" },
   ];
 
@@ -92,35 +96,46 @@ export const SidebarMenu = ({
 
         <Divider />
 
-        {/* Menú principal */}
+        {/* Menú principal solo para usuarios que no son admin*/}
         <List>
-          {userMenu.map((item) => (
-            <ListItem key={item.text} disablePadding sx={{ display: "block" }}>
-              <Tooltip title={isCollapsed ? item.text : ""} placement="right">
-                <ListItemButton
-                  sx={{
-                    minHeight: 48,
-                    justifyContent: isCollapsed ? "center" : "initial",
-                    px: 2.5,
-                  }}
-                  onClick={() => navigate(item.path)}
+          {user?.role != "admin" && (
+            <>
+              {userMenu.map((item) => (
+                <ListItem
+                  key={item.text}
+                  disablePadding
+                  sx={{ display: "block" }}
                 >
-                  <ListItemIcon
-                    sx={{
-                      minWidth: 0,
-                      mr: isCollapsed ? "auto" : 2,
-                      justifyContent: "center",
-                      color: "primary.main",
-                    }}
+                  <Tooltip
+                    title={isCollapsed ? item.text : ""}
+                    placement="right"
                   >
-                    {item.icon}
-                  </ListItemIcon>
-                  {!isCollapsed && <ListItemText primary={item.text} />}
-                </ListItemButton>
-              </Tooltip>
-            </ListItem>
-          ))}
-
+                    <ListItemButton
+                      sx={{
+                        minHeight: 48,
+                        justifyContent: isCollapsed ? "center" : "initial",
+                        px: 2.5,
+                      }}
+                      onClick={() => navigate(item.path)}
+                    >
+                      <ListItemIcon
+                        sx={{
+                          minWidth: 0,
+                          mr: isCollapsed ? "auto" : 2,
+                          justifyContent: "center",
+                          color: "primary.main",
+                        }}
+                      >
+                        {item.icon}
+                      </ListItemIcon>
+                      {!isCollapsed && <ListItemText primary={item.text} />}
+                    </ListItemButton>
+                  </Tooltip>
+                </ListItem>
+              ))}
+            </>
+          )}
+          {/* menu solo para admminstradores */}
           {user?.role === "admin" && (
             <>
               <Divider sx={{ my: 1 }} />
