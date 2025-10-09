@@ -42,7 +42,7 @@ export const DashboardLayout = () => {
           transition: "all 0.3s ease-in-out",
         }}
       >
-        <Toolbar />
+        {/* <Toolbar /> */}
         <Outlet />
       </Box>
     </Box>

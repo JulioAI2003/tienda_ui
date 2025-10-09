@@ -86,7 +86,7 @@ export const VentasMensuales = () => {
   ];
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box sx={{ p: 1 }}>
       <Typography variant="h5" gutterBottom>
         📊 Dashboard de Ventas
       </Typography>
@@ -157,6 +157,63 @@ export const VentasMensuales = () => {
         </Grid>
       </Paper>
 
+      {/* 🔹 Panel de resumen */}
+      <Paper
+        sx={{
+          p: 3,
+          mb: 3,
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "center",
+          textAlign: "center",
+          gap: 2,
+        }}
+      >
+        <Box sx={{ flex: "1 1 30%" }}>
+          <Typography variant="subtitle2" color="text.secondary">
+            💵 Total Ingresos
+          </Typography>
+          <Typography variant="h6" color="primary">
+            S/. {ventas.reduce((acc, v) => acc + v.total, 0).toFixed(2)}
+          </Typography>
+        </Box>
+
+        <Box sx={{ flex: "1 1 30%" }}>
+          <Typography variant="subtitle2" color="text.secondary">
+            🛍️ Productos Vendidos
+          </Typography>
+          <Typography variant="h6" color="primary">
+            {ventas.reduce((acc, v) => acc + v.cantidad, 0)}
+          </Typography>
+        </Box>
+
+        <Box sx={{ flex: "1 1 30%" }}>
+          <Typography variant="subtitle2" color="text.secondary">
+            📅 Periodo
+          </Typography>
+          <Typography variant="h6" color="primary">
+            {
+              [
+                "Enero",
+                "Febrero",
+                "Marzo",
+                "Abril",
+                "Mayo",
+                "Junio",
+                "Julio",
+                "Agosto",
+                "Septiembre",
+                "Octubre",
+                "Noviembre",
+                "Diciembre",
+              ][filtroMes - 1]
+            }{" "}
+            {filtroAnio}
+          </Typography>
+        </Box>
+      </Paper>
+
       {/* 🔹 Gráficos */}
       <Grid container spacing={3}>
         <Grid item xs={12} md={7}>
@@ -174,7 +231,12 @@ export const VentasMensuales = () => {
                     margin={{ top: 20, right: 30, left: 0, bottom: 10 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="mes" tick={{ fontSize:10 }} angle={-25} textAnchor="end"/>
+                    <XAxis
+                      dataKey="mes"
+                      tick={{ fontSize: 10 }}
+                      angle={-25}
+                      textAnchor="end"
+                    />
                     <YAxis />
                     <Tooltip />
                     <Legend />
@@ -198,55 +260,54 @@ export const VentasMensuales = () => {
         </Grid>
 
         <Grid item xs={12} md={5}>
-  <Paper sx={{ p: 2 }}>
-    <Typography variant="subtitle1" gutterBottom>
-      Ventas por producto (mes actual)
-    </Typography>
+          <Paper sx={{ p: 2 }}>
+            <Typography variant="subtitle1" gutterBottom>
+              Ventas por producto (mes actual)
+            </Typography>
 
-    <ResponsiveContainer width="100%" height={350}>
-      <PieChart>
-        <Pie
-          data={dataPie}
-          cx="50%"
-          cy="50%"
-          innerRadius={50}
-          outerRadius={120}
-          paddingAngle={3}
-          dataKey="value"
-          nameKey="name"
-          label={({ name, value }) => `${name}: S/.${value.toFixed(2)}`}
-        >
-          {dataPie.map((entry, index) => (
-            <Cell
-              key={index}
-              fill={COLORS[index % COLORS.length]}
-              stroke="#fff"
-              strokeWidth={2}
-              style={{ cursor: "pointer" }}
-            />
-          ))}
-        </Pie>
-        <Tooltip
-          formatter={(value) => `S/.${value.toFixed(2)}`}
-          contentStyle={{
-            borderRadius: "8px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
-          }}
-        />
-        <Legend
-          verticalAlign="bottom"
-          height={36}
-          iconType="circle"
-          wrapperStyle={{
-            fontSize: 12,
-            paddingTop: 10,
-          }}
-        />
-      </PieChart>
-    </ResponsiveContainer>
-  </Paper>
-</Grid>
-
+            <ResponsiveContainer width="100%" height={350}>
+              <PieChart>
+                <Pie
+                  data={dataPie}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={50}
+                  outerRadius={120}
+                  paddingAngle={3}
+                  dataKey="value"
+                  nameKey="name"
+                  label={({ name, value }) => `${name}: S/.${value.toFixed(2)}`}
+                >
+                  {dataPie.map((entry, index) => (
+                    <Cell
+                      key={index}
+                      fill={COLORS[index % COLORS.length]}
+                      stroke="#fff"
+                      strokeWidth={2}
+                      style={{ cursor: "pointer" }}
+                    />
+                  ))}
+                </Pie>
+                <Tooltip
+                  formatter={(value) => `S/.${value.toFixed(2)}`}
+                  contentStyle={{
+                    borderRadius: "8px",
+                    boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
+                  }}
+                />
+                <Legend
+                  verticalAlign="bottom"
+                  height={36}
+                  iconType="circle"
+                  wrapperStyle={{
+                    fontSize: 12,
+                    paddingTop: 10,
+                  }}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </Paper>
+        </Grid>
       </Grid>
 
       {/* 🔹 Tabla de detalle */}
