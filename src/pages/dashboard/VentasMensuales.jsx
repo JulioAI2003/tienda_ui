@@ -87,7 +87,13 @@ export const VentasMensuales = () => {
 
   return (
     <Box sx={{ p: 1 }}>
-      <Typography variant="h5" gutterBottom>
+      {/* 🏷️ Encabezado */}
+      <Typography
+        variant="h4"
+        fontWeight="bold"
+        textAlign="center"
+        sx={{ mb: 4, color: "primary.main" }}
+      >
         📊 Dashboard de Ventas
       </Typography>
 

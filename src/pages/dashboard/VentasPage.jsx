@@ -103,8 +103,14 @@ export const VentasPage = () => {
 
   return (
     <Box sx={{ p: 3 }}>
-      <Typography variant="h5" gutterBottom>
-        🛒 Ventas
+      {/* 🏷️ Encabezado */}
+      <Typography
+        variant="h4"
+        fontWeight="bold"
+        textAlign="center"
+        sx={{ mb: 4, color: "primary.main" }}
+      >
+        🛒 Carrito de Ventas
       </Typography>
 
       <Paper sx={{ p: 2, mb: 3, textAlign: "center" }}>

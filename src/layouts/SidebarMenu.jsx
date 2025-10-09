@@ -37,8 +37,8 @@ export const SidebarMenu = ({
   const navigate = useNavigate();
 
   const userMenu = [
-    { text: "Carrito", icon: <ShoppingCart />, path: "/dashboard/ventas" },
     { text: "Productos", icon: <Home />, path: "/dashboard/inicio" },
+    { text: "Carrito", icon: <ShoppingCart />, path: "/dashboard/ventas" },
     { text: "Ventas Mensuales", icon: <Money />, path: "/dashboard/ventas-mensuales" },
     // { text: "Ingresos", icon: <AddBox />, path: "/dashboard/ingresos" },
   ];

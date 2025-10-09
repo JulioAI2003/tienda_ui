@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import {
   Box,
   Button,
-  Typography,
   Paper,
+  Typography,
   Table,
   TableBody,
   TableCell,
@@ -11,192 +11,66 @@ import {
   TableHead,
   TableRow,
   IconButton,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
 } from "@mui/material";
-import { Add, Inventory2, CameraAlt, Edit } from "@mui/icons-material";
-import Swal from "sweetalert2";
-import { BrowserMultiFormatReader } from "@zxing/browser";
+import { Add, Inventory2, Edit } from "@mui/icons-material";
 import { RegistrarProductoModal } from "../../components/RegistrarProductoModal";
 import { AgregarStockModal } from "../../components/AgregarStockModal";
+import { EditarProductoModal } from "../../components/EditarProductoModal";
+
 export const InicioPage = () => {
-    const [openModal, setOpenModal] = useState(false);
-
-    const handleOpenModal = () => setOpenModal(true);
-    const handleCloseModal = () => setOpenModal(false);
-
-  const [productos, setProductos] = useState([
-    { id: 1, nombre: "Sublime", precio: 2.5, codigo: "123456", stock: 10 },
-    { id: 2, nombre: "Coca Cola", precio: 4.0, codigo: "789012", stock: 25 },
-  ]);
-
   const [openRegistro, setOpenRegistro] = useState(false);
   const [openStock, setOpenStock] = useState(false);
-  const [openCamara, setOpenCamara] = useState(false);
-  const videoRef = useRef(null);
-  const codeReader = useRef(new BrowserMultiFormatReader());
+  const [openEditar, setOpenEditar] = useState(false);
+  const [productoSeleccionado, setProductoSeleccionado] = useState(null);
 
-  const [nuevoProducto, setNuevoProducto] = useState({
-    nombre: "",
-    precio: "",
-    codigo: "",
-    stock: "",
-  });
+  const [productos] = useState([
+    { id: 1, codigo: "001", nombre: "Laptop HP", precio: 2500, stock: 5 },
+    { id: 2, codigo: "002", nombre: "Mouse Logitech", precio: 80, stock: 30 },
+  ]);
 
-  const [stockData, setStockData] = useState({
-    codigo: "",
-    cantidad: "",
-  });
-
-  const handleChange = (e) => {
-    setNuevoProducto({ ...nuevoProducto, [e.target.name]: e.target.value });
-  };
-
-  const handleStockChange = (e) => {
-    setStockData({ ...stockData, [e.target.name]: e.target.value });
-  };
-
-  // 🧠 Escaneo con lector físico
-  const [scanInput, setScanInput] = useState("");
-
-  useEffect(() => {
-    const handleKeyPress = (e) => {
-      if (e.key === "Enter" && scanInput.length > 0) {
-        buscarProducto(scanInput);
-        setScanInput("");
-      } else {
-        setScanInput((prev) => prev + e.key);
-      }
-    };
-    window.addEventListener("keypress", handleKeyPress);
-    return () => window.removeEventListener("keypress", handleKeyPress);
-  }, [scanInput]);
-
-  // 🧠 Escaneo con cámara
-  useEffect(() => {
-    if (!openCamara) return;
-
-    const reader = codeReader.current;
-
-    reader.decodeFromVideoDevice(null, videoRef.current, (result, err) => {
-      if (result) {
-        const code = result.getText();
-        buscarProducto(code);
-        Swal.fire("Código detectado", `Se escaneó: ${code}`, "success");
-        handleCloseCamara();
-      }
-    });
-
-    return () => reader.reset();
-  }, [openCamara]);
-
-  const handleOpenCamara = () => setOpenCamara(true);
-  const handleCloseCamara = () => setOpenCamara(false);
-
-  // 🔍 Buscar producto
-  const buscarProducto = (codigo) => {
-    const producto = productos.find((p) => p.codigo === codigo);
-    if (!producto) {
-      Swal.fire("No encontrado", "El producto no existe", "error");
-    } else {
-      Swal.fire({
-        title: producto.nombre,
-        html: `
-          <b>Código:</b> ${producto.codigo}<br/>
-          <b>Precio:</b> S/ ${producto.precio}<br/>
-          <b>Stock:</b> ${producto.stock}
-        `,
-        icon: "info",
-      });
-    }
-  };
-
-  // 🧾 Registrar producto
-  const handleRegistrarProducto = () => {
-    if (
-      !nuevoProducto.nombre ||
-      !nuevoProducto.precio ||
-      !nuevoProducto.codigo ||
-      !nuevoProducto.stock
-    ) {
-      Swal.fire("Campos vacíos", "Completa todos los datos", "warning");
-      return;
-    }
-
-    const existe = productos.find((p) => p.codigo === nuevoProducto.codigo);
-    if (existe) {
-      Swal.fire("Error", "El código ya existe", "error");
-      return;
-    }
-
-    const nuevo = {
-      id: productos.length + 1,
-      ...nuevoProducto,
-      precio: parseFloat(nuevoProducto.precio),
-      stock: parseInt(nuevoProducto.stock),
-    };
-
-    setProductos([...productos, nuevo]);
-    setNuevoProducto({ nombre: "", precio: "", codigo: "", stock: "" });
-    setOpenRegistro(false);
-    Swal.fire("Éxito", "Producto registrado correctamente", "success");
-  };
-
-  // 📦 Agregar stock
-  const handleAgregarStock = () => {
-    if (!stockData.codigo || !stockData.cantidad) {
-      Swal.fire("Campos vacíos", "Completa todos los datos", "warning");
-      return;
-    }
-
-    const index = productos.findIndex((p) => p.codigo === stockData.codigo);
-    if (index === -1) {
-      Swal.fire("Error", "No se encontró el producto", "error");
-      return;
-    }
-
-    const updated = [...productos];
-    updated[index].stock += parseInt(stockData.cantidad);
-
-    setProductos(updated);
-    setStockData({ codigo: "", cantidad: "" });
-    setOpenStock(false);
-    Swal.fire("Éxito", "Stock agregado correctamente", "success");
+  const handleEditar = (producto) => {
+    setProductoSeleccionado(producto);
+    setOpenEditar(true);
   };
 
   return (
-    <Box>
-      {/* Encabezado */}
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
-        <Typography variant="h5" fontWeight="bold">
-          Lista de Productos
-        </Typography>
+    <Box sx={{ p: 2 }}>
+      {/* 🏷️ Encabezado */}
+      <Typography
+        variant="h4"
+        fontWeight="bold"
+        textAlign="center"
+        sx={{ mb: 4, color: "primary.main" }}
+      >
+        Lista de Productos
+      </Typography>
 
-        <Box>
-          <Button
-            variant="contained"
-            startIcon={<Add />}
-            sx={{ mr: 2 }}
-            onClick={() => setOpenRegistro(true)}
-          >
-            Registrar producto
-          </Button>
-          <Button
-            variant="outlined"
-            startIcon={<Inventory2 />}
-            sx={{ mr: 2 }}
-            onClick={() => setOpenStock(true)}
-          >
-            Agregar stock
-          </Button>
-        </Box>
+      {/* 🔘 Botones de acción */}
+      <Box display="flex" justifyContent="center" gap={2} mb={3} flexWrap="wrap">
+        <Button
+          variant="contained"
+          startIcon={<Add />}
+          onClick={() => setOpenRegistro(true)}
+        >
+          Registrar producto
+        </Button>
+        <Button
+          variant="outlined"
+          startIcon={<Inventory2 />}
+          onClick={() => setOpenStock(true)}
+        >
+          Agregar stock
+        </Button>
       </Box>
 
-      {/* Tabla */}
-      <Paper elevation={3} sx={{ borderRadius: 3 }}>
+      {/* 📋 Tabla de productos */}
+      <Paper
+        elevation={4}
+        sx={{
+          borderRadius: 3,
+          overflow: "hidden",
+        }}
+      >
         <TableContainer>
           <Table>
             <TableHead sx={{ backgroundColor: "#1976d2" }}>
@@ -218,7 +92,7 @@ export const InicioPage = () => {
                   <TableCell>
                     <IconButton
                       color="primary"
-                      onClick={() => Swal.fire("Editar", "Función por implementar", "info")}
+                      onClick={() => handleEditar(p)}
                     >
                       <Edit />
                     </IconButton>
@@ -237,42 +111,24 @@ export const InicioPage = () => {
         </TableContainer>
       </Paper>
 
-      {/* Modal Registrar producto */}
-      {/* <Dialog open={openRegistro} onClose={() => setOpenRegistro(false)}>
-        <DialogTitle>Registrar nuevo producto</DialogTitle>
-        <DialogContent>
-          <TextField fullWidth label="Nombre" name="nombre" value={nuevoProducto.nombre} onChange={handleChange} margin="dense" />
-          <TextField fullWidth label="Precio" name="precio" value={nuevoProducto.precio} onChange={handleChange} margin="dense" type="number" />
-          <TextField fullWidth label="Código" name="codigo" value={nuevoProducto.codigo} onChange={handleChange} margin="dense" />
-          <TextField fullWidth label="Stock inicial" name="stock" value={nuevoProducto.stock} onChange={handleChange} margin="dense" type="number" />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenRegistro(false)}>Cancelar</Button>
-          <Button variant="contained" onClick={handleRegistrarProducto}>
-            Guardar
-          </Button>
-        </DialogActions>
-      </Dialog> */}
-      <RegistrarProductoModal open={openRegistro} onClose={() => setOpenRegistro(false)} />
-
-      {/* Modal Agregar stock */}
-      {/* <Dialog open={openStock} onClose={() => setOpenStock(false)}>
-        <DialogTitle>Agregar stock</DialogTitle>
-        <DialogContent>
-          <TextField fullWidth label="Código" name="codigo" value={stockData.codigo} onChange={handleStockChange} margin="dense" />
-          <TextField fullWidth label="Cantidad" name="cantidad" value={stockData.cantidad} onChange={handleStockChange} margin="dense" type="number" />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenStock(false)}>Cancelar</Button>
-          <Button variant="contained" onClick={handleAgregarStock}>
-            Agregar
-          </Button>
-        </DialogActions>
-      </Dialog> */}
+      {/* 🪄 Modales */}
+      <RegistrarProductoModal
+        open={openRegistro}
+        onClose={() => setOpenRegistro(false)}
+      />
       <AgregarStockModal
         open={openStock}
         onClose={() => setOpenStock(false)}
       />
+
+      {/* 🧩 Modal de Edición */}
+      {openEditar && (
+        <EditarProductoModal
+          open={openEditar}
+          onClose={() => setOpenEditar(false)}
+          producto={productoSeleccionado}
+        />
+      )}
     </Box>
   );
 };
