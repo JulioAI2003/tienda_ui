@@ -1,7 +1,20 @@
 import React, { useState } from "react";
-import { Box, Button, Typography, Paper } from "@mui/material";
+import {
+  Box,
+  Button,
+  Typography,
+  Paper,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  TextField,
+  MenuItem,
+} from "@mui/material";
 import { BarcodeScanner } from "../../components/BarcodeScanner";
 import { CarritoVenta } from "./components/CarritoVenta";
+import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
+import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
 import Swal from "sweetalert2";
 
 export const VentasPage = () => {
@@ -12,8 +25,16 @@ export const VentasPage = () => {
   ]);
 
   const [carrito, setCarrito] = useState([]);
+  const [openManual, setOpenManual] = useState(false);
+  const [manualData, setManualData] = useState({ numero: "", cantidad: 1 });
 
+  // 🔹 Maneja lectura de código escaneado
   const handleScan = (codigo) => {
+    agregarProducto(codigo, 1);
+  };
+
+  // 🔹 Agregar producto al carrito
+  const agregarProducto = (codigo, cantidad = 1) => {
     const producto = productos.find((p) => p.numero === codigo);
 
     if (!producto) {
@@ -30,14 +51,12 @@ export const VentasPage = () => {
     setCarrito((prev) => {
       const existente = prev.find((item) => item.numero === codigo);
       if (existente) {
-        // Incrementar cantidad
         return prev.map((item) =>
           item.numero === codigo
-            ? { ...item, cantidad: item.cantidad + 1 }
+            ? { ...item, cantidad: item.cantidad + cantidad }
             : item
         );
       } else {
-        // Agregar nuevo producto
         Swal.fire({
           icon: "success",
           title: "Producto agregado",
@@ -45,11 +64,12 @@ export const VentasPage = () => {
           timer: 1000,
           showConfirmButton: false,
         });
-        return [...prev, { ...producto, cantidad: 1 }];
+        return [...prev, { ...producto, cantidad }];
       }
     });
   };
 
+  // 🔹 Confirmar venta
   const handleConfirmarVenta = () => {
     if (carrito.length === 0) {
       Swal.fire("Carrito vacío", "Agrega productos antes de vender.", "warning");
@@ -65,9 +85,20 @@ export const VentasPage = () => {
       confirmButtonText: "Aceptar",
     });
 
-    // Simulación de POST /api/ventas
     console.log("Venta registrada:", carrito);
     setCarrito([]);
+  };
+
+  // 🔹 Guardar producto manualmente
+  const handleGuardarManual = () => {
+    if (!manualData.numero || manualData.cantidad <= 0) {
+      Swal.fire("Error", "Debe ingresar un código y cantidad válidos.", "error");
+      return;
+    }
+
+    agregarProducto(manualData.numero, Number(manualData.cantidad));
+    setOpenManual(false);
+    setManualData({ numero: "", cantidad: 1 });
   };
 
   return (
@@ -78,8 +109,29 @@ export const VentasPage = () => {
 
       <Paper sx={{ p: 2, mb: 3, textAlign: "center" }}>
         <Typography variant="subtitle1" gutterBottom>
-          Escanea un producto
+          Escanea un producto o agrégalo manualmente
         </Typography>
+
+        <Box sx={{ display: "flex", justifyContent: "center", gap: 2, mb: 2 }}>
+          <Button
+            variant="contained"
+            startIcon={<AddShoppingCartIcon />}
+            color="primary"
+            onClick={() => setOpenManual(true)}
+          >
+            Agregar manualmente
+          </Button>
+
+          <Button
+            variant="outlined"
+            startIcon={<QrCodeScannerIcon />}
+            color="secondary"
+            onClick={() => Swal.fire("Modo escáner activo", "Apunta la cámara al código", "info")}
+          >
+            Escanear
+          </Button>
+        </Box>
+
         <BarcodeScanner onDetected={handleScan} />
       </Paper>
 
@@ -90,6 +142,44 @@ export const VentasPage = () => {
           Confirmar Venta
         </Button>
       </Box>
+
+      {/* 🔹 Modal para agregar manualmente */}
+      <Dialog open={openManual} onClose={() => setOpenManual(false)}>
+        <DialogTitle>Agregar producto manualmente</DialogTitle>
+        <DialogContent>
+          <TextField
+            select
+            fullWidth
+            label="Producto"
+            value={manualData.numero}
+            onChange={(e) => setManualData({ ...manualData, numero: e.target.value })}
+            margin="dense"
+          >
+            {productos.map((p) => (
+              <MenuItem key={p.numero} value={p.numero}>
+                {p.nombre} - S/. {p.precio}
+              </MenuItem>
+            ))}
+          </TextField>
+
+          <TextField
+            fullWidth
+            label="Cantidad"
+            type="number"
+            margin="dense"
+            value={manualData.cantidad}
+            onChange={(e) =>
+              setManualData({ ...manualData, cantidad: Number(e.target.value) })
+            }
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpenManual(false)}>Cancelar</Button>
+          <Button variant="contained" onClick={handleGuardarManual}>
+            Agregar
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 };
